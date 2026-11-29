@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.env
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+/data/
+/weights/

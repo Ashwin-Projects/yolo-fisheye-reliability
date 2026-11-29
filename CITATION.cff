@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the research report using this metadata."
+title: "Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion"
+type: report
+authors:
+  - given-names: Ashwin
+    family-names: Lakshminarasimhan
+    affiliation: VIT, India

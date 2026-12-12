@@ -21,7 +21,7 @@ At IoU 0.30, RAPiD recall was **54.12%** and YOLO11n 1024 recall was **18.61%**.
 
 The benchmark uses confidence-ordered one-to-one matching, shared upright scoring and paired resampling of whole clips. The repository groups the report and aggregate exports under `report/` and methodology, availability and review records under `docs/`. [Methodology](docs/METHODOLOGY.md)
 
-WEPDTOF contains footage of people. The review package uses aggregate findings and plots. Independent-camera generalization and possible training-footage overlap remain unresolved. Source code is in the public research archive. Exact packet-level inputs and checkpoints remain with their providers. The included exports support inspection of the reported results. [Availability, ethics and rights](docs/DATA_AVAILABILITY.md)
+WEPDTOF contains footage of people. The review package uses aggregate findings and plots. Independent-camera generalization and possible training-footage overlap remain unresolved. Source code is in the public [research archive](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks). Exact packet-level inputs and checkpoints remain with their providers. The included exports support inspection of the reported results. [Availability, ethics and rights](docs/DATA_AVAILABILITY.md)
 
 ## Citation
 

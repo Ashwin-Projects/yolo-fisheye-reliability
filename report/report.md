@@ -4,6 +4,8 @@ Ashwin Lakshminarasimhan · VIT, India
 
 **Sharing edition.** Completed WEPDTOF studies excerpted from the archived research report. The original report and earlier experimental sections are retained in the research archive.
 
+**Note.** The section "Synthetic fisheye position and adversarial vulnerability (pre-registered)" was added to this Markdown edition after `report.html` and `report.pdf` were built. Those two files do not yet contain it.
+
 ## Real overhead fisheye evaluation
 
 **Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. Sampling used seed 0, balanced scene and clip quotas, and one random frame per temporal stratum, independent of detections. RAPiD predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/METHODOLOGY.md) for the checkpoint and manifest hashes.

@@ -98,6 +98,12 @@ The COCO study shows why detection confidence alone cannot account for missed pe
 
 **Research scope.** Individual offline non-commercial evaluation used the documented AGPL-3.0 YOLO11n asset and attributed WEPDTOF research data. The report and aggregate exports contain no images or individual predictions. A future study should use independent sites and pre-register additional conditions before evaluation.
 
+## Synthetic fisheye position and adversarial vulnerability (pre-registered)
+
+**Question and design.** Does fisheye distortion add adversarial vulnerability beyond a person's smaller apparent size? The same COCO val2017 person was rendered at the fisheye center, at the edge, and shrunk at the center to the edge box size and shape, then attacked with white-box PGD on YOLO11n. An exploratory pilot (95 people, CPU) preceded a pre-registered confirmatory run on targets 101–952 (772 eligible) on a Kaggle Tesla T4 in a frozen deterministic environment.
+
+**Result and scope.** The pre-registered rule concluded **"distortion adds vulnerability"**. The primary median paired AUC difference (edge − center_shrunk) was −0.0092 (95% CI [−0.0115, −0.0052]; Holm-corrected Wilcoxon p 5.53e-11), and the confidence-adjusted regression intercept had a 95% CI of [−0.0247, −0.0082]. The effect is small. The distortion is synthetic, and the study covers one detector and a white-box digital attack; it has not yet been tested on real fisheye cameras. See the [confirmatory results](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/rapid-comparison-protocol/docs/CONFIRMATORY_RESULTS.md) and the [pre-registered design](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/rapid-comparison-protocol/docs/CONFIRMATORY_DESIGN.md).
+
 
 ## References
 

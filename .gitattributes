@@ -1,0 +1,8 @@
+# GitHub Linguist only: these attributes change language statistics, not how files are stored.
+# Report and paper renderings are generated from Markdown by the build scripts in their folders.
+report/*.html linguist-generated
+report/*.pdf linguist-generated
+report/figures/*.svg linguist-generated
+paper/*.html linguist-generated
+paper/*.pdf linguist-generated
+paper/figures/* linguist-generated

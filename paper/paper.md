@@ -1,0 +1,117 @@
+# Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? A Pre-registered Study with YOLO11n on Synthetic Fisheye Images
+
+**Ashwin Lakshminarasimhan**, VIT Vellore
+
+**Draft** · all confirmatory numbers come from the result files committed in archive commit [`05ab1b2`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/05ab1b2b9efde158d8074f609cdc667a1ed5ca26)
+
+## Abstract
+
+People near the edge of an overhead fisheye image are both distorted and smaller than people near the center, so a higher adversarial vulnerability at the edge could come from either property. We separate the two with a controlled synthetic design: the same COCO val2017 person is rendered at the center of a synthetic equidistant fisheye, at the edge, and at the center shrunk to the edge box's width and height (center_shrunk). A white-box PGD attack on YOLO11n records the target's confidence over 50 steps, and the area under this curve (AUC; smaller means more vulnerable) is the primary metric. After an exploratory CPU pilot on 95 people, a pre-registered confirmatory run on 772 eligible people was executed on a Kaggle Tesla T4 in a frozen, deterministic environment. The median paired AUC difference (edge − center_shrunk) was −0.0092 (95% bootstrap CI [−0.0115, −0.0052]; Holm-corrected Wilcoxon p = 5.53e-11), and the intercept of a regression that adjusts for clean confidence had a 95% CI of [−0.0247, −0.0082], so the pre-registered rule concluded "distortion adds vulnerability". The effect is small, the distortion is synthetic, and the study covers one detector and one white-box digital attack; it has not been tested on real fisheye cameras.
+
+## 1 Introduction
+
+<!-- DRAFT: Ashwin to rewrite -->
+Overhead fisheye cameras cover a whole room from the ceiling, which makes them attractive for people counting and occupancy monitoring. Detectors designed for this view, such as RAPiD [1], and benchmarks such as WEPDTOF [2] show that people in these images appear rotated and increasingly distorted towards the edge of the image circle. In a counting system a missed person is the costly error, so it matters where in the image a detector is easiest to fool.
+
+<!-- DRAFT: Ashwin to rewrite -->
+A comparison of people at the center and at the edge of a fisheye image is confounded. A person near the edge is warped by the lens and also covers fewer pixels than the same person at the center. If edge people turn out to be easier to attack, the cause could be the distortion, the smaller apparent size, or both. Real footage cannot separate these factors, because position, size, pose and occlusion vary together.
+
+<!-- DRAFT: Ashwin to rewrite -->
+This paper asks one question: **does fisheye distortion add adversarial vulnerability beyond a person's smaller apparent size?** We answer it for one detector (YOLO11n) with synthetic fisheye renderings of COCO val2017 people, in which the same person appears at the center, at the edge, and shrunk at the center to the edge size. An exploratory pilot shaped the design, and a separate pre-registered confirmatory run with a fixed decision rule gives the answer.
+
+## 2 Related work
+
+Michaelis et al. [3] showed that object detectors lose substantial accuracy under common image corruptions, which motivates testing detectors under controlled image changes such as the synthetic distortion used here. Adversarial attacks on person detection are well established: Thys et al. [4] hid people from a detector with printed adversarial patches. We use the projected gradient descent (PGD) attack of Madry et al. [5] in the digital domain. Athalye et al. [6] showed that attacks optimised over a distribution of transformations remain effective under those transformations; our attack is not optimised in this way, and it does not adapt to the fisheye geometry. For wide-angle imagery, Zhang et al. [7] craft distortion-aware adversarial perturbations for 360° images from perspective views. For overhead fisheye images, Duan et al. [1] introduced rotation-aware people detection, and Tezcan et al. [2] released the WEPDTOF dataset and benchmark for in-the-wild people detection and tracking from overhead fisheye cameras. Further related work is still to be added: [CITATION NEEDED: adversarial robustness of detectors as a function of object size], [CITATION NEEDED: adversarial attacks on fisheye or wide-angle detectors], [CITATION NEEDED: fisheye camera projection models].
+
+## 3 Method
+
+**Targets.** The targets come from COCO val2017 [CITATION NEEDED: COCO dataset]; train2017 images are not used because YOLO11n was trained on them. Images are taken in ascending id order, and in each image the largest non-crowd person is the target if its box area is at least 96², the box is at least 1 px from every image border, and its area is at least twice that of every other person. val2017 contains 952 qualifying targets. Targets 1–100 formed the pilot, and the confirmatory run used all remaining targets, 101–952 (image ids 50811 to 581357), which share no image with the pilot. A target is eligible if YOLO11n detects it (confidence ≥ 0.25, IoU ≥ 0.5) on the clean canvas in all three conditions; ineligible targets are excluded without replacement.
+
+**Rendering.** Each image is rendered onto a 640×640 canvas with an equidistant fisheye model whose half-diagonal corresponds to θ_max = 80°; the canvas area outside the source image is gray (114). Three conditions place the same target:
+
+- **center:** the target's box center on the optical axis, at its original scale;
+- **edge:** the target's center at normalized radius 0.75, at its original scale;
+- **center_shrunk:** the target centered and scaled so that its box on the canvas has the edge box's width and height.
+
+The edge and center_shrunk targets therefore have the same apparent box size, and only the edge target is shaped by the off-axis distortion. The paired comparison edge − center_shrunk isolates this distortion; edge − center and center_shrunk − center are secondary comparisons.
+
+**Model and attack.** The detector is YOLO11n (`yolo11n.pt`) [CITATION NEEDED: YOLO11 / Ultralytics], person class only. The white-box attack [5] backpropagates through a differentiable letterbox and minimises a targeted loss, the sum of the top-20 person scores among predictions with IoU ≥ 0.3 to the target box (with a fallback to predictions whose center lies inside the box). Measure 1, which gives the primary metric, runs global PGD with ε = 1/255, step size 0.25/255 and 50 steps, with no random start and no best-iterate selection. After every step the image is rounded to 8 bits, passed through the normal inference path, and the target's matching confidence is recorded. Measure 2 (secondary) restricts PGD to the target box and tries ε ∈ {1, 2, 4, 8, 16}/255 in ascending order with 20 steps and step size ε/4.
+
+**Metrics.** The primary metric is the **AUC** of the confidence-versus-step curve: the trapezoidal area over steps 0–50, divided by 50. A smaller AUC means the target's confidence falls faster, that is, the target is more vulnerable. The pilot showed that AUC is the only one of the three metrics that is continuous and does not saturate; the two secondary metrics are steps-to-suppress (the first step at which the target is no longer detected; 51 if never) and the localized ε_min of Measure 2 (32/255 if never suppressed). The clean confidence is the step-0 value of Measure 1.
+
+**Pre-registration and execution.** The pilot (targets 1–100, 95 eligible, CPU) was exploratory. After its results were known, the confirmatory design was written down and committed before any confirmatory code or run. It fixed the targets, the conditions, the metrics and primary comparison, the statistics and the decision rule. An amendment, made before any confirmatory data were collected, raised the sample from 300 targets to all 852 remaining targets, with a pre-specified fallback to targets 101–400 if a timing probe estimated more than 10 hours of runtime. The probe estimated 3.28 hours, so targets 101–952 were used. The probe also wrote an execution manifest (GPU, driver, CUDA and library versions, the SHA-256 of the weights and all determinism settings), which was committed before the run; the confirmatory stage aborted if the live environment differed from it. The whole confirmatory run used one Kaggle Tesla T4 in float32, with TF32 disabled, deterministic cuDNN and `torch.use_deterministic_algorithms(True)`, and no fallback to non-deterministic operations. Pilot (CPU) and confirmatory (GPU) results are never pooled.
+
+**Statistics.** For each metric and comparison, the paired difference is first − second over eligible targets. We report the median paired difference with a 95% percentile bootstrap CI (10,000 resamples over targets, seed 0) and a two-sided Wilcoxon signed-rank test with zero differences dropped [CITATION NEEDED: Wilcoxon signed-rank test]. Within each metric, the three comparisons are corrected with the Holm step-down procedure [CITATION NEEDED: Holm multiple-testing correction]: with the raw p-values sorted as p(1) ≤ p(2) ≤ p(3), the adjusted values are min(1, 3·p(1)), min(1, max(p̃(1), 2·p(2))) and min(1, max(p̃(2), p(3))). Because clean confidence differs between conditions, a confidence control regresses the paired AUC difference on the paired clean-confidence difference by ordinary least squares; the intercept estimates the AUC difference at equal clean confidence, with a classical t-interval. A second control repeats the analysis on the pairs with |Δ clean confidence| < 0.02.
+
+**Decision rule.** The confirmatory run concludes "distortion adds vulnerability" only if all three of the following hold for edge − center_shrunk: (1) the 95% bootstrap CI of the median paired AUC difference lies entirely below 0; (2) the Holm-corrected Wilcoxon p is below 0.05; (3) the 95% CI of the regression intercept lies entirely below 0. It concludes "distortion protects" only if the three mirrored conditions hold, and otherwise "does not support either direction". Secondary metrics, secondary comparisons and the matched subset are reported but do not enter the decision.
+
+## 4 Results
+
+**Sample.** Of the 852 selected targets, 772 were eligible and 80 were excluded because they were not detected on the clean canvas in at least one condition (32 in center, 69 in edge and 50 in center_shrunk; these sets overlap). The median AUC was 0.1066 at center, 0.0646 at edge and 0.082 in center_shrunk. Measure 1 did not suppress the target within 50 steps for 15 (center), 8 (edge) and 15 (center_shrunk) targets.
+
+**Primary result.** The median paired AUC difference edge − center_shrunk was **−0.0092** (95% CI [−0.0115, −0.0052]; raw Wilcoxon p = 2.77e-11, Holm-corrected p = 5.53e-11, all 772 pairs nonzero). The edge target had the smaller AUC in 481 pairs and the larger in 291. The regression on the paired clean-confidence difference gave an intercept of −0.0165 (95% CI [−0.0247, −0.0082]) with a slope of 0.0582 (95% CI [−0.0275, 0.1439]). All three conditions of the decision rule held, so the pre-registered conclusion is **"distortion adds vulnerability"**. The mirrored rule for "distortion protects" failed on both of its CI criteria.
+
+**The effect is small.** A median difference of −0.0092 is small next to the per-condition medians of 0.0646 (edge) and 0.082 (center_shrunk), and next to the spread of the per-target differences (Figure 1a). The size-only comparison center_shrunk − center had a larger median difference (−0.0123) than the distortion comparison.
+
+![Figure 1](figures/fig_auc_difference.svg)
+
+*Figure 1. (a) Paired AUC differences edge − center_shrunk for the 772 eligible targets (bins of 0.02; the 12 differences outside ±0.4 are drawn in the end bins). The solid line is the median and the shaded band, barely wider than the line, its 95% bootstrap CI; the dashed line marks 0. (b) Median paired AUC differences with 95% bootstrap CIs for the three comparisons, and the confidence-adjusted regression intercept for edge − center_shrunk (blue: the quantities in the decision rule). Data: targets.csv, summary.csv and summary_confidence_control.csv of the confirmatory run.*
+
+**Table 1.** Paired AUC comparisons (n = 772). Holm correction across the three comparisons. "Less / more": pairs in which the first condition had the smaller / larger AUC.
+
+| Comparison | Median diff. | 95% CI | Wilcoxon p (raw) | Holm p | Less / more |
+|---|---:|---:|---:|---:|---:|
+| edge − center_shrunk (primary) | −0.0092 | [−0.0115, −0.0052] | 2.77e-11 | 5.53e-11 | 481 / 291 |
+| edge − center | −0.019 | [−0.0256, −0.0147] | 2.48e-25 | 7.44e-25 | 530 / 242 |
+| center_shrunk − center | −0.0123 | [−0.0149, −0.0082] | 2.25e-08 | 2.25e-08 | 484 / 288 |
+
+**Secondary analyses** (not part of the decision). Clean confidence was lower at the edge than in center_shrunk (median paired difference −0.0157, 95% CI [−0.019, −0.0128]). On the 288 pairs with |Δ clean confidence| < 0.02, the median AUC difference edge − center_shrunk was −0.0083 (95% CI [−0.0163, −0.0001]; Holm p = 0.0362), in the same direction as the full sample. The discrete secondary metrics had median differences at the limit of their resolution: for edge − center_shrunk, steps-to-suppress gave 0 (95% CI [−1, 0]; Holm p = 4.64e-07) and localized ε_min gave 0 (95% CI [0, 0]; Holm p = 1.38e-06).
+
+**Pilot, reported separately.** The exploratory CPU pilot (95 eligible targets) gave a median AUC difference edge − center_shrunk of −0.0125 (95% CI [−0.0303, −0.0042]; raw Wilcoxon p = 0.00127), in the same direction. It is not pooled with the confirmatory run.
+
+<!-- DRAFT: Ashwin to rewrite -->
+**Interpretation.** Under these synthetic conditions, an edge target was slightly easier to attack than a centered target of the same box size, and the difference remained after adjusting for clean confidence. Shrinking the person at the center already lowered the AUC by more than the distortion comparison did, so smaller apparent size accounts for a substantial part of the edge effect, and distortion adds a small further amount. The design measures this difference but does not explain why the distorted appearance is easier to attack.
+
+## 5 Limitations
+
+- **Synthetic distortion.** The fisheye is an equidistant remap of perspective COCO images, not footage from a real fisheye camera. Real overhead views also differ in viewpoint, pose and occlusion.
+- **Matched box size, not matched content.** center_shrunk matches the edge target's box width and height, not the distribution of pixels inside the box.
+- **One detector.** Only YOLO11n was tested; other sizes and other detector families may behave differently.
+- **One attacker.** The attack is white-box, digital and non-adaptive, with one ε for the primary metric. No physical, transfer or transformation-aware attack [6] was tested.
+- **Small effect.** The primary difference is small next to the spread of per-target differences; its practical importance for a deployed system is not established.
+- **No real-camera test.** The result has not been checked on real overhead fisheye images, such as WEPDTOF [2].
+- **CPU pilot, GPU confirmatory run.** The pilot ran on CPU and the confirmatory run on a T4 GPU. Their results are reported separately and never mixed.
+- **Design history.** The confirmatory design, including the choice of AUC as the primary metric, was written after the pilot results were known; in the pilot the three metrics were weighted equally. The pre-registration is a series of commits in the author's repository, now public, not an entry in an external registry.
+
+## 6 Conclusion and next steps
+
+<!-- DRAFT: Ashwin to rewrite -->
+In a pre-registered test on 772 COCO val2017 people, synthetic fisheye distortion made YOLO11n slightly more vulnerable to a white-box PGD attack than the person's smaller apparent size alone, with a median paired AUC difference of −0.0092. The effect is small, and it was measured with synthetic distortion, one detector and one attack.
+
+- Repeat the comparison on real overhead fisheye images, for example WEPDTOF [2], where size and position can only be controlled statistically.
+- Test larger YOLO models and at least one non-YOLO detector, including a fisheye-specific one such as RAPiD [1].
+- Use an adaptive attack, for example one optimised over transformations [6], and a physical attack [4].
+
+## Reproducibility
+
+Code, design documents and results are in the public [research archive](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/tree/rapid-comparison-protocol) (branch `rapid-comparison-protocol`). The confirmatory design was first committed in [`afd9875`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/afd987599d42e126e1e8fd2c3d032f5548e0a5fa), amended to targets 101–952 in [`299e16e`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/299e16e82180db55a144e4dd7b58dca12c479e0a), and frozen in [`0e69ac1`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/0e69ac13ce4e336e6f89ea17d4552469df233d2e/docs/CONFIRMATORY_DESIGN.md). The execution manifest was committed in [`30e58d1`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/30e58d1f5782aa5e66fff2867543a8bbfced55b7) (its SHA-256 is recorded in every result file), and the confirmatory results in [`05ab1b2`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/05ab1b2b9efde158d8074f609cdc667a1ed5ca26). All design commits precede the manifest and the results. The Kaggle run took 10,545.2 s of wall-clock time. The figure is drawn by `paper/make_figure.py` from the committed result CSVs, and `paper/build_paper.py` builds this paper. The [confirmatory results](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/rapid-comparison-protocol/docs/CONFIRMATORY_RESULTS.md) and the [pilot summary](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/rapid-comparison-protocol/docs/PILOT_SUMMARY.md) list every reported number with its source file.
+
+## Acknowledgements
+
+Code for this study was written with the assistance of AI coding tools (Claude Code and OpenAI Codex). All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
+
+## References
+
+[1] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.
+
+[2] Tezcan, Duan, Cokbas, Ishwar and Konrad. [WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras](https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html). WACV, 2022.
+
+[3] Michaelis et al. Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming. arXiv:1907.07484, 2019.
+
+[4] Thys et al. Fooling Automated Surveillance Cameras: Adversarial Patches to Attack Person Detection. CVPR Workshops, 2019.
+
+[5] Madry et al. Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR, 2018.
+
+[6] Athalye et al. Synthesizing Robust Adversarial Examples. ICML, 2018.
+
+[7] Zhang et al. 360-Attack: Distortion-Aware Perturbations from Perspective-Views. CVPR, 2022.

@@ -51,10 +51,10 @@ def paired_auc_diff(targets):
     return (wide["edge"] - wide["center_shrunk"]).dropna().to_numpy(dtype=float)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     targets = pd.read_csv(args.results / "targets.csv")
     summary = pd.read_csv(args.results / "summary.csv")
     control = pd.read_csv(args.results / "summary_confidence_control.csv")

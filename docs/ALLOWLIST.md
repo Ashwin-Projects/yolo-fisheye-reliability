@@ -4,6 +4,7 @@ All entries were selected for local technical review. Redistribution clearance r
 
 | File | Purpose |
 |---|---|
+| `.gitattributes` | GitHub language statistics for generated files |
 | `.gitignore` | Local artifact exclusions |
 | `CITATION.cff` | Author and citation metadata |
 | `LICENSE` | Original project-code notice |
@@ -11,6 +12,14 @@ All entries were selected for local technical review. Redistribution clearance r
 | `docs/ALLOWLIST.md` | File-level review inventory |
 | `docs/DATA_AVAILABILITY.md` | Availability and rights boundaries |
 | `docs/METHODOLOGY.md` | Study and scoring summary |
+| `paper/build_paper.py` | Paper HTML and PDF build script |
+| `paper/figures/fig_auc_difference.png` | Paired AUC difference figure (PNG) |
+| `paper/figures/fig_auc_difference.svg` | Paired AUC difference figure (SVG) |
+| `paper/make_figure.py` | Paper figure script from the confirmatory result CSVs |
+| `paper/paper.html` | HTML paper edition |
+| `paper/paper.md` | Pre-registered synthetic fisheye study paper |
+| `paper/paper.pdf` | Portable paper edition |
+| `report/build_report.py` | Report HTML and PDF build script |
 | `report/data/yolo11n_v1.json` | Overall and radial benchmark estimates |
 | `report/data/yolo11n_v1_comparisons.csv` | Overall and radial contrast rows |
 | `report/data/yolo11n_v1_metrics.csv` | Overall and radial metric rows |

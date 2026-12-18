@@ -34,4 +34,4 @@ WEPDTOF contains footage of people. The review package uses aggregate findings a
 
 ## Citation
 
-Cite Ashwin Lakshminarasimhan, *Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion*, research report, 2026. See the report references for the dataset and model papers. [Citation metadata](CITATION.cff)
+Cite the paper: Ashwin Lakshminarasimhan, *Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? A Pre-registered Study with YOLO11n on Synthetic Fisheye Images*, 2026, in preparation, [paper/paper.pdf](paper/paper.pdf). The research report is a secondary reference: Ashwin Lakshminarasimhan, *Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion*, research report, 2026. See the paper and report references for the dataset and model papers. [Citation metadata](CITATION.cff)

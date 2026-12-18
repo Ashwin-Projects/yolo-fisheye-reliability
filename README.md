@@ -22,6 +22,7 @@ At IoU 0.30, RAPiD recall was **54.12%** and YOLO11n 1024 recall was **18.61%**.
 
 ## Paper and results
 
+- Paper (in preparation): paper/paper.pdf
 - [Research report, sharing edition (PDF)](report/report.pdf) · [Markdown](report/report.md) · [HTML](report/report.html)
 - [Clean comparison and radial recall](report/figures/fig_rapid_clean_recall.svg)
 - [Paired image-quality effects](report/figures/fig_yolo11n_image_quality.svg)

@@ -1,0 +1,5 @@
+# Packages for paper/build_paper.py and paper/make_figure.py; versions as used to build the paper.
+markdown==3.11.2
+matplotlib==3.11.2
+numpy==2.5.4
+pandas==3.1.0

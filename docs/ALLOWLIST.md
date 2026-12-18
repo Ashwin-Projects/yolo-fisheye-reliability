@@ -19,6 +19,7 @@ All entries were selected for local technical review. Redistribution clearance r
 | `paper/paper.html` | HTML paper edition |
 | `paper/paper.md` | Pre-registered synthetic fisheye study paper |
 | `paper/paper.pdf` | Portable paper edition |
+| `paper/requirements.txt` | Pinned packages for the paper build |
 | `report/build_report.py` | Report HTML and PDF build script |
 | `report/data/yolo11n_v1.json` | Overall and radial benchmark estimates |
 | `report/data/yolo11n_v1_comparisons.csv` | Overall and radial contrast rows |

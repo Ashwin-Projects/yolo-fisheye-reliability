@@ -4,8 +4,8 @@ HTML: Python-Markdown (tables extension) wrapped in the sharing edition's inline
 PDF: headless Microsoft Edge (or Chrome) prints the HTML rendering on A4.
 
 This reproduces the method used for the original sharing edition (commit 0d80a73):
-rendering that commit's report.md with this script gives its report.html byte for byte,
-apart from a final newline.
+without the caption rule marked in CSS, rendering that commit's report.md gives its
+report.html byte for byte, apart from a final newline.
 
 Usage: python report/build_report.py   (requires: pip install markdown)
 """
@@ -26,7 +26,9 @@ BROWSERS = [Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 CSS = ("@page{size:A4;margin:15mm}body{max-width:900px;margin:auto;font:14px/1.45 Georgia,serif;"
        "color:#18232f}h1,h2{line-height:1.18;break-after:avoid}img{width:100%;height:auto}"
        "table{width:100%;border-collapse:collapse;font-size:10px;break-inside:avoid}"
-       "th,td{border-bottom:1px solid #bbc3cd;padding:3px}p:has(img){break-inside:avoid}")
+       "th,td{border-bottom:1px solid #bbc3cd;padding:3px}p:has(img){break-inside:avoid}"
+       # Added after the original build: keep a table caption on the same page as its table.
+       "p:has(+table){break-after:avoid}")
 
 
 def build_html(md_text):

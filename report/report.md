@@ -6,7 +6,7 @@ Ashwin Lakshminarasimhan · VIT, India
 
 ## Real overhead fisheye evaluation
 
-**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. Sampling used seed 0, balanced scene and clip quotas, and one random frame per temporal stratum, independent of detections. RAPiD predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/METHODOLOGY.md) for the checkpoint and manifest hashes.
+**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [1]. Sampling used seed 0, balanced scene and clip quotas, and one random frame per temporal stratum, independent of detections. RAPiD predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [2]. See the [frozen comparison protocol](../docs/METHODOLOGY.md) for the checkpoint and manifest hashes.
 
 **Evaluation.** The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.
 
@@ -107,5 +107,6 @@ The COCO study shows why detection confidence alone cannot account for missed pe
 
 ## References
 
-[10] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.
-[11] Tezcan, Duan, Cokbas, Ishwar and Konrad. [WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras](https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html). WACV, 2022.
+[1] Tezcan, Duan, Cokbas, Ishwar and Konrad. [WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras](https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html). WACV, 2022.
+
+[2] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.

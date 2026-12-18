@@ -2,6 +2,10 @@
 
 Ashwin Lakshminarasimhan · VIT, India
 
+## Abstract
+
+This edition reports three completed studies of person detection in overhead fisheye imagery. On a frozen 200-frame WEPDTOF sample, RAPiD reached 54.12% clean recall at IoU 0.30 against 18.61% for YOLO11n at 1024 pixels (paired gain 35.51 percentage points, 95% interval 27.38 to 44.01), but the interval for RAPiD recall spans 50% and possible training-footage overlap has not been ruled out. Within the 172-frame circle-covered subset, RAPiD recall fell from 83.16% in the inner radial band to 41.69% in the outer band; these differences are descriptive, and scene composition, person size, pose and occlusion may vary with position. In a separate benchmark of ten fixed image-quality changes on the same frames, YOLO11n recall at IoU 0.30 changed by −1.77 to +2.09 percentage points; of the ten pointwise intervals, which carry no multiplicity adjustment, 2 lay wholly below zero, 1 wholly above and 7 included zero. In a pre-registered study, the same COCO val2017 person was rendered at the edge of a synthetic fisheye and shrunk at its center to the edge size, then attacked with white-box PGD on YOLO11n; across 772 eligible people the median paired AUC difference (edge − center_shrunk) was −0.0092 (95% CI [−0.0115, −0.0052]), and the pre-registered rule concluded that distortion adds vulnerability. That effect is small, the distortion is synthetic, and the study covers one detector and a white-box digital attack, with no test on real fisheye cameras.
+
 **Sharing edition.** Completed WEPDTOF studies excerpted from the archived research report. The original report and earlier experimental sections are retained in the research archive.
 
 ## Real overhead fisheye evaluation

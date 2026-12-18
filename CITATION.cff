@@ -1,13 +1,22 @@
 cff-version: 1.2.0
-message: "Please cite the research report using this metadata."
+message: "Please cite the paper using this metadata."
 title: "Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion"
 preferred-citation:
-  type: report
-  title: 'Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion'
+  type: unpublished
+  title: 'Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? A Pre-registered Study with YOLO11n on Synthetic Fisheye Images'
   year: 2026
+  status: in-preparation
   authors:
     - given-names: Ashwin
       family-names: Lakshminarasimhan
+      affiliation: VIT Vellore
+references:
+  - type: report
+    title: 'Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion'
+    year: 2026
+    authors:
+      - given-names: Ashwin
+        family-names: Lakshminarasimhan
 authors:
   - given-names: Ashwin
     family-names: Lakshminarasimhan

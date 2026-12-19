@@ -30,7 +30,7 @@ Michaelis et al. [3] showed that object detectors lose substantial accuracy unde
 - **edge:** the target's center at normalized radius 0.75, at its original scale;
 - **center_shrunk:** the target centered and scaled so that its box on the canvas has the edge box's width and height.
 
-The edge and center_shrunk targets therefore have the same apparent box size, and only the edge target is shaped by the off-axis distortion. The paired comparison edge − center_shrunk isolates this distortion; edge − center and center_shrunk − center are secondary comparisons.
+The edge and center_shrunk targets therefore have the same apparent box size, and only the edge target is shaped by the off-axis distortion. The paired comparison edge − center_shrunk targets this distortion with box size held fixed (though not the content inside the box; see Section 5); edge − center and center_shrunk − center are secondary comparisons.
 
 **Model and attack.** The detector is YOLO11n (`yolo11n.pt`) [12], person class only. The white-box attack [5] backpropagates through a differentiable letterbox and minimises a targeted loss, the sum of the top-20 person scores among predictions with IoU ≥ 0.3 to the target box (with a fallback to predictions whose center lies inside the box). Measure 1, which gives the primary metric, runs global PGD with ε = 1/255, step size 0.25/255 and 50 steps, with no random start and no best-iterate selection. After every step the image is rounded to 8 bits, passed through the normal inference path, and the target's matching confidence is recorded. Measure 2 (secondary) restricts PGD to the target box and tries ε ∈ {1, 2, 4, 8, 16}/255 in ascending order with 20 steps, step size ε/4 and best-iterate selection.
 

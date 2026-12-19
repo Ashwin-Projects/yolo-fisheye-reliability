@@ -89,7 +89,7 @@ Code, design documents and results are in the public [research archive](https://
 
 ## Acknowledgements
 
-Code for this study was written with the assistance of AI coding tools (Claude Code and OpenAI Codex). All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
+AI tools (Claude Code and OpenAI Codex) assisted with writing the code and with drafting and editing parts of the text. All design decisions, analyses and conclusions are the author's, and the author checked all code, text and results. Every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md in the research archive.
 
 ## References
 

@@ -6,6 +6,7 @@ All entries were selected for local technical review. Redistribution clearance r
 |---|---|
 | `.gitattributes` | GitHub language statistics for generated files |
 | `.gitignore` | Local artifact exclusions |
+| `AUDIT_REQUEST.md` | Independent audit request for the paper |
 | `CITATION.cff` | Author and citation metadata |
 | `LICENSE` | Original project-code notice |
 | `README.md` | Project overview and citation |

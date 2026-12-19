@@ -2,7 +2,7 @@
 
 **Ashwin Lakshminarasimhan**, VIT Vellore
 
-**Draft** · all confirmatory numbers come from the result files committed in archive commit [`05ab1b2`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/05ab1b2b9efde158d8074f609cdc667a1ed5ca26)
+**Preprint (not peer-reviewed) · December 2026** · all confirmatory numbers come from the result files committed in archive commit [`05ab1b2`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/commit/05ab1b2b9efde158d8074f609cdc667a1ed5ca26)
 
 ## Abstract
 

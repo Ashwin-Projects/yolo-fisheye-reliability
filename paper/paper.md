@@ -10,14 +10,11 @@ People near the edge of an overhead fisheye image are both distorted and smaller
 
 ## 1 Introduction
 
-<!-- DRAFT: Ashwin to rewrite -->
-Overhead fisheye cameras cover a whole room from the ceiling, which makes them attractive for people counting and occupancy monitoring. Detectors designed for this view, such as RAPiD [1], and benchmarks such as WEPDTOF [2] show that people in these images appear rotated and increasingly distorted towards the edge of the image circle. In a counting system a missed person is the costly error, so it matters where in the image a detector is easiest to fool.
+Overhead fisheye cameras cover a whole room from the ceiling, which makes them useful for people counting and occupancy monitoring. Work on this view, such as the RAPiD detector [1] and the WEPDTOF benchmark [2], shows that people in these images appear rotated and more distorted towards the edge of the image circle. A counting system depends on a person detector. An adversarial attack that suppresses a detection removes that person from the count. It is therefore useful to know whether people at some image positions are easier to attack than others.
 
-<!-- DRAFT: Ashwin to rewrite -->
-A comparison of people at the center and at the edge of a fisheye image is confounded. A person near the edge is warped by the lens and also covers fewer pixels than the same person at the center. If edge people turn out to be easier to attack, the cause could be the distortion, the smaller apparent size, or both. Real footage cannot separate these factors, because position, size, pose and occlusion vary together.
+A comparison of people at the center and at the edge of a fisheye image is confounded. A person near the edge is warped by the lens. The same person also covers fewer pixels than at the center. Both properties could make the person easier to attack, and apparent size is known to matter: in an evaluation of attacks on object detectors, small objects lost more mAP under attack than bigger ones [8]. If edge people are easier to attack, the cause could therefore be the distortion, the smaller apparent size, or both. In real footage the two are hard to separate, because position, size, pose and occlusion vary together. Prior attacks on fisheye perception (e.g. Sobh et al. [9]) did not compare vulnerability across image positions.
 
-<!-- DRAFT: Ashwin to rewrite -->
-This paper asks one question: **does fisheye distortion add adversarial vulnerability beyond a person's smaller apparent size?** We answer it for one detector (YOLO11n) with synthetic fisheye renderings of COCO val2017 people, in which the same person appears at the center, at the edge, and shrunk at the center to the edge size. An exploratory pilot shaped the design, and a separate pre-registered confirmatory run with a fixed decision rule gives the answer.
+This paper asks one question: **does fisheye distortion add adversarial vulnerability beyond a person's smaller apparent size?** We study it for one detector, YOLO11n, and one white-box digital attack. The same COCO val2017 person is rendered in a synthetic fisheye at the center, at the edge, and at the center shrunk to the edge box's width and height, so that the edge and shrunk targets have the same box size and only the edge target is distorted off-axis. The study was pre-registered after an exploratory pilot, before the confirmatory run. In that run, on 772 eligible people, the edge target was slightly more vulnerable than the shrunk center target (median paired AUC difference −0.0092), so the pre-registered decision rule concluded "distortion adds vulnerability"; the effect is small.
 
 ## 2 Related work
 
@@ -69,8 +66,7 @@ The edge and center_shrunk targets therefore have the same apparent box size, an
 
 **Pilot, reported separately.** The exploratory CPU pilot (95 eligible targets) gave a median AUC difference edge − center_shrunk of −0.0125 (95% CI [−0.0303, −0.0042]; raw Wilcoxon p = 0.00127), in the same direction. It is not pooled with the confirmatory run.
 
-<!-- DRAFT: Ashwin to rewrite -->
-**Interpretation.** Under these synthetic conditions, an edge target was slightly easier to attack than a centered target of the same box size, and the difference remained after adjusting for clean confidence. Shrinking the person at the center already lowered the AUC by more than the distortion comparison did, so smaller apparent size accounts for a substantial part of the edge effect, and distortion adds a small further amount. The design measures this difference but does not explain why the distorted appearance is easier to attack.
+**Interpretation.** The AUC is the target's mean confidence over the 50 attack steps, computed with the trapezoidal rule. A median paired difference of −0.0092 therefore means that the median person kept a confidence about 0.009 lower during the attack when rendered at the edge than when rendered at the center with the same box size. The direction was not the same for every person: the edge target had the smaller AUC in 481 of the 772 pairs and the larger AUC in 291. The discrete secondary metric steps-to-suppress had a median difference of 0 steps, so in a typical pair the attack needed the same number of steps in both conditions. The difference remained after adjusting for clean confidence, but the effect is small. The size-only comparison center_shrunk − center had a median difference of −0.0123, of a similar order. The study did not test whether the two comparisons differ, and medians of paired differences do not add, so the results do not divide the edge effect between size and distortion. The design measures the difference but does not explain why the distorted appearance is easier to attack. The result applies to synthetic equidistant distortion, one detector (YOLO11n) and a white-box digital PGD attack.
 
 ## 5 Limitations
 
@@ -85,12 +81,7 @@ The edge and center_shrunk targets therefore have the same apparent box size, an
 
 ## 6 Conclusion and next steps
 
-<!-- DRAFT: Ashwin to rewrite -->
-In a pre-registered test on 772 COCO val2017 people, synthetic fisheye distortion made YOLO11n slightly more vulnerable to a white-box PGD attack than the person's smaller apparent size alone, with a median paired AUC difference of −0.0092. The effect is small, and it was measured with synthetic distortion, one detector and one attack.
-
-- Repeat the comparison on real overhead fisheye images, for example WEPDTOF [2], where size and position can only be controlled statistically.
-- Test larger YOLO models and at least one non-YOLO detector, including a fisheye-specific one such as RAPiD [1].
-- Use an adaptive attack, for example one optimised over transformations [6], and a physical attack [4].
+In a study pre-registered after an exploratory pilot, before the confirmatory run, synthetic fisheye distortion made YOLO11n slightly more vulnerable to a white-box PGD attack than the person's smaller apparent size alone: on 772 COCO val2017 people, the median paired AUC difference between edge and size-matched center targets was −0.0092 (95% bootstrap CI [−0.0115, −0.0052]). The effect is small, and it was measured with synthetic distortion, one detector and one digital attack, so it does not show how deployed fisheye systems behave. The next step is to repeat the comparison on real overhead fisheye images, for example WEPDTOF [2], where size and position can only be controlled statistically. Further work should also test other YOLO11 sizes and other detectors, including the fisheye-specific RAPiD [1], and adaptive attacks optimised over transformations [6] as well as physical attacks [4].
 
 ## Reproducibility
 

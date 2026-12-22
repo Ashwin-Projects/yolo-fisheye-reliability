@@ -12,10 +12,10 @@ Missed people produce no confidence score to inspect. This work asks how detecto
 
 At IoU 0.30, RAPiD recall was **54.12%** and YOLO11n 1024 recall was **18.61%**. The paired gain was **35.51 percentage points** (95% interval 27.38–44.01). Both blur recall intervals included zero while AP30 declined at both tested blur levels. The intervals are pointwise and the results apply to the evaluated checkpoints and sample. RAPiD robustness and WEPDTOF white-box evaluation remain open.
 
-### Synthetic fisheye position and adversarial vulnerability (pre-registered)
+### Synthetic fisheye position and adversarial vulnerability (pre-registered via timestamped git commits)
 
 - **Question.** Does fisheye distortion add adversarial vulnerability beyond a person's smaller apparent size?
-- **Design.** The same COCO val2017 person was rendered at the fisheye center, at the edge, and shrunk at the center to the edge box size and shape. White-box PGD was run on YOLO11n. A pilot (95 people, CPU) preceded a pre-registered confirmatory run (targets 101–952, 772 eligible, Kaggle Tesla T4, frozen deterministic environment).
+- **Design.** The same COCO val2017 person was rendered at the fisheye center, at the edge, and shrunk at the center to the edge box size and shape. White-box PGD was run on YOLO11n. A pilot (95 people, CPU) preceded the confirmatory run (targets 101–952, 772 eligible, Kaggle Tesla T4, frozen deterministic environment). The confirmatory design was pre-registered via timestamped git commits after the exploratory pilot, before the confirmatory run (not an external registry).
 - **Result.** Under the pre-registered rule, **"distortion adds vulnerability"**. Primary AUC difference (edge − center_shrunk) **−0.0092**, 95% CI [−0.0115, −0.0052]; Holm-corrected p 5.53e-11; confidence-adjusted intercept 95% CI [−0.0247, −0.0082].
 - **Scope.** The effect is small. Distortion is synthetic, with one detector and a white-box digital attack. It has not yet been tested on real fisheye cameras.
 - [Full confirmatory results](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/rapid-comparison-protocol/docs/CONFIRMATORY_RESULTS.md) · [Pre-registered design](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/rapid-comparison-protocol/docs/CONFIRMATORY_DESIGN.md)
@@ -36,4 +36,4 @@ WEPDTOF contains footage of people. The review package uses aggregate findings a
 
 ## Citation
 
-Cite the paper: Ashwin Lakshminarasimhan, *Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? A Pre-registered Study with YOLO11n on Synthetic Fisheye Images*, 2026, in preparation, [paper/paper.pdf](paper/paper.pdf). The research report is a secondary reference: Ashwin Lakshminarasimhan, *Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion*, research report, 2026. See the paper and report references for the dataset and model papers. [Citation metadata](CITATION.cff)
+Cite the paper: Ashwin Lakshminarasimhan, *Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? YOLO11n on Synthetic Fisheye Images*, 2026, in preparation, [paper/paper.pdf](paper/paper.pdf). The research report is a secondary reference: Ashwin Lakshminarasimhan, *Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion*, research report, 2026. See the paper and report references for the dataset and model papers. [Citation metadata](CITATION.cff)

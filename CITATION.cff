@@ -3,7 +3,7 @@ message: "Please cite the paper using this metadata."
 title: "Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion"
 preferred-citation:
   type: unpublished
-  title: 'Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? A Pre-registered Study with YOLO11n on Synthetic Fisheye Images'
+  title: 'Does Fisheye Distortion Add Adversarial Vulnerability Beyond Smaller Apparent Size? YOLO11n on Synthetic Fisheye Images'
   year: 2026
   status: in-preparation
   authors:

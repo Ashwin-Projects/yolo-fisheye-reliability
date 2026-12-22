@@ -100,17 +100,17 @@ AI tools (Claude Code and OpenAI Codex) assisted with writing the code and with 
 
 ## References
 
-[1] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.
+[1] Duan, Tezcan, Nakamura, Ishwar and Konrad. [RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images](https://arxiv.org/abs/2005.11623). CVPR Workshops, 2020.
 
 [2] Tezcan, Duan, Cokbas, Ishwar and Konrad. [WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras](https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html). WACV, 2022.
 
-[3] Michaelis et al. Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming. arXiv:1907.07484, 2019.
+[3] Michaelis et al. [Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming](https://arxiv.org/abs/1907.07484). arXiv:1907.07484, 2019.
 
 [4] Thys et al. Fooling Automated Surveillance Cameras: Adversarial Patches to Attack Person Detection. CVPR Workshops, 2019.
 
-[5] Madry et al. Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR, 2018.
+[5] Madry et al. [Towards Deep Learning Models Resistant to Adversarial Attacks](https://arxiv.org/abs/1706.06083). ICLR, 2018.
 
-[6] Athalye et al. Synthesizing Robust Adversarial Examples. ICML, 2018.
+[6] Athalye et al. [Synthesizing Robust Adversarial Examples](https://arxiv.org/abs/1707.07397). ICML, 2018.
 
 [7] Zhang et al. 360-Attack: Distortion-Aware Perturbations from Perspective-Views. CVPR, 2022.
 

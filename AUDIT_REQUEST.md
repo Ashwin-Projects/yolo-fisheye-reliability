@@ -1,5 +1,6 @@
 # Audit request: paper — claims, statistics wording, limitations and citations in paper/paper.md
 Date: 2026-12-20   Stage: write-up (paper review; the code and the confirmatory run were audited earlier)
+Auditor: independent audit by Claude Code in a separate session with a different model. Its response is `AUDIT_REPORT.md`.
 
 ## What was built
 

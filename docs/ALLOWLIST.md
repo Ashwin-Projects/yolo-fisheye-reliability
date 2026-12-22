@@ -19,7 +19,7 @@ All entries were selected for local technical review. Redistribution clearance r
 | `paper/figures/fig_auc_difference.svg` | Paired AUC difference figure (SVG) |
 | `paper/make_figure.py` | Paper figure script from the confirmatory result CSVs |
 | `paper/paper.html` | HTML paper edition |
-| `paper/paper.md` | Pre-registered synthetic fisheye study paper |
+| `paper/paper.md` | Synthetic fisheye study paper (design pre-registered via timestamped git commits) |
 | `paper/paper.pdf` | Portable paper edition |
 | `paper/requirements.txt` | Pinned packages for the paper build |
 | `report/build_report.py` | Report HTML and PDF build script |

@@ -92,7 +92,7 @@ Code, design documents and results are in the public [research archive](https://
 
 ## Acknowledgements
 
-AI tools (Claude Code and OpenAI Codex) assisted with writing the code and with drafting and editing parts of the text. All design decisions, analyses and conclusions are the author's, and the author checked all code, text and results. Every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md in the research archive.
+AI tools (Claude Code and OpenAI Codex) assisted with writing the code and with drafting and editing parts of the text. All design decisions, analyses and conclusions are the author's, and the author checked all code, text and results. The code, the results and this paper were audited by AI tools, each audit in a separate session from the work it reviewed. RESEARCH_LOG.md in the research archive is a summary of the problems found; the detailed per-problem log, through 5 November 2026, is in the repository history ([`b7758d5`](https://github.com/Ashwin-Projects/yolo-reliability-shift-attacks/blob/b7758d548a5aabe39622fb7c1ff4a16bca0b100c/RESEARCH_LOG.md)).
 
 ## References
 
